@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pond Pong | Randy Hamilton</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, darkslateblue, midnightblue, black);
+            color: white;
+            font-family: "Courier New", Courier, monospace;
+            text-align: center;
+        }
+
+        nav {
+            background-color: white;
+            width: fit-content;
+            margin: 25px auto;
+            padding: 14px 18px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px black;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            margin: 0 5px;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background-color: black;
+            color: white;
+        }
+
+        h1 {
+            color: goldenrod;
+            font-size: 48px;
+            margin-bottom: 5px;
+            text-shadow: 3px 3px black;
+        }
+
+        .subtitle {
+            color: wheat;
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .game-box {
+            width: 950px;
+            max-width: 95%;
+            margin: 25px auto;
+            background-color: #111;
+            border: 5px solid white;
+            border-radius: 18px;
+            box-shadow: 12px 12px 0 darkolivegreen;
+            padding: 20px;
+        }
+
+        .setup-box {
+            background-color: black;
+            border: 3px solid goldenrod;
+            border-radius: 12px;
+            max-width: 850px;
+            margin: 15px auto;
+            padding: 16px;
+        }
+
+        .setup-box h2 {
+            color: goldenrod;
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 12px auto;
+        }
+
+        .choice-button {
+            background-color: #222;
+            color: white;
+            border: 3px solid white;
+            padding: 12px 18px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .choice-button:hover {
+            background-color: darkolivegreen;
+            color: white;
+            border-color: goldenrod;
+        }
+
+        .selected-choice {
+            background-color: goldenrod;
+            color: black;
+            border-color: white;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            font-size: 18px;
+            color: wheat;
+            margin: 15px auto;
+            gap: 12px;
+        }
+
+        canvas {
+            background-color: black;
+            border: 4px solid goldenrod;
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+        }
+
+        .message-box {
+            background-color: black;
+            color: goldenrod;
+            border: 3px solid goldenrod;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 18px;
+            border-radius: 12px;
+            min-height: 55px;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .main-button {
+            background-color: goldenrod;
+            color: black;
+            border: 4px solid white;
+            padding: 14px 24px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        .main-button:hover {
+            background-color: white;
+            color: black;
+        }
+
+        .instructions {
+            max-width: 850px;
+            margin: 15px auto;
+            color: lightgray;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .game-over {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .ending {
+            color: goldenrod;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        footer {
+            margin: 40px auto 25px auto;
+            color: gray;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="camping.html">Camping</a>
+    </nav>
+
+    <h1>Pond Pong</h1>
+    <p class="subtitle">A retro one-player or two-player Pong game with suspicious character lore.</p>
+
+    <div class="game-box">
+
+        <div class="setup-box">
+            <h2>Choose Game Mode</h2>
+
+            <div class="button-row">
+                <button class="choice-button selected-choice" id="onePlayerButton" onclick="chooseMode('one')">One Player</button>
+                <button class="choice-button" id="twoPlayerButton" onclick="chooseMode('two')">Two Player</button>
+            </div>
+        </div>
+
+        <div class="setup-box">
+            <h2>Left Paddle Character</h2>
+
+            <div class="button-row">
+                <button class="choice-button selected-choice" id="p1bearButton" onclick="chooseCharacter('p1', 'bear')">Bear</button>
+                <button class="choice-button" id="p1cougarButton" onclick="chooseCharacter('p1', 'cougar')">Cougar</button>
+                <button class="choice-button" id="p1duckButton" onclick="chooseCharacter('p1', 'duck')">Duck</button>
+                <button class="choice-button" id="p1elephinoButton" onclick="chooseCharacter('p1', 'elephino')">???</button>
+            </div>
+        </div>
+
+        <div class="setup-box">
+            <h2>Right Paddle Character</h2>
+
+            <div class="button-row">
+                <button class="choice-button" id="p2bearButton" onclick="chooseCharacter('p2', 'bear')">Bear</button>
+                <button class="choice-button selected-choice" id="p2cougarButton" onclick="chooseCharacter('p2', 'cougar')">Cougar</button>
+                <button class="choice-button" id="p2duckButton" onclick="chooseCharacter('p2', 'duck')">Duck</button>
+                <button class="choice-button" id="p2elephinoButton" onclick="chooseCharacter('p2', 'elephino')">???</button>
+            </div>
+        </div>
+
+        <div class="info-row">
+            <div><span id="leftName">Bear</span>: <span id="leftScore">0</span></div>
+            <div><span id="rightName">Cougar</span>: <span id="rightScore">0</span></div>
+            <div>Rally: <span id="rally">0</span></div>
+            <div>Best Rally: <span id="bestRally">0</span></div>
+            <div>Status: <span id="status">Ready</span></div>
+        </div>
+
+        <canvas id="gameCanvas" width="850" height="460"></canvas>
+
+        <div class="message-box" id="messageBox">
+            Choose your characters, choose a mode, then press Start. First to 7 wins.
+        </div>
+
+        <button class="main-button" onclick="startGame()">Start Game</button>
+        <button class="main-button" id="pauseButton" onclick="togglePause()">Pause</button>
+        <button class="main-button" onclick="restartGame()">Restart</button>
+
+        <p class="instructions">
+            One Player: use <strong>W/S</strong> or <strong>Arrow Up/Down</strong> to move the left paddle.
+            Two Player: left paddle uses <strong>W/S</strong>, right paddle uses <strong>Arrow Up/Down</strong>.
+            Press <strong>P</strong> to pause.
+        </p>
+    </div>
+
+    <footer>
+        Pond Pong | Made for Randy's web development project
+    </footer>
+
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const leftNameDisplay = document.getElementById("leftName");
+        const rightNameDisplay = document.getElementById("rightName");
+        const leftScoreDisplay = document.getElementById("leftScore");
+        const rightScoreDisplay = document.getElementById("rightScore");
+        const rallyDisplay = document.getElementById("rally");
+        const bestRallyDisplay = document.getElementById("bestRally");
+        const statusDisplay = document.getElementById("status");
+        const messageBox = document.getElementById("messageBox");
+        const pauseButton = document.getElementById("pauseButton");
+
+        let gameMode = "one";
+        let selectedP1 = "bear";
+        let selectedP2 = "cougar";
+
+        let leftPaddle;
+        let rightPaddle;
+        let ball;
+
+        let leftScore = 0;
+        let rightScore = 0;
+        let rally = 0;
+        let bestRally = Number(localStorage.getItem("pondPongBestRally")) || 0;
+
+        let gameRunning = false;
+        let gameOver = false;
+        let paused = false;
+        let animationId;
+
+        let keys = {};
+
+        const winningScore = 7;
+
+        const characters = {
+            bear: {
+                name: "Bear",
+                color: "saddlebrown",
+                paddleHeight: 115,
+                paddleSpeed: 8,
+                description: "You chose the Bear. Big paws, bigger confidence, zero interest in trail etiquette."
+            },
+            cougar: {
+                name: "Cougar",
+                color: "peru",
+                paddleHeight: 85,
+                paddleSpeed: 11,
+                description: "You chose the Cougar. Fast, dramatic, often mistaken for Cosmo, and probably judging everyone's form."
+            },
+            duck: {
+                name: "Randina",
+                color: "gold",
+                paddleHeight: 95,
+                paddleSpeed: 9,
+                description: "You chose Randina the Duck. She loves frozen peas and hates PDA at the BYU Botany Pond."
+            },
+            elephino: {
+                name: "Elephino",
+                color: "gray",
+                paddleHeight: 125,
+                paddleSpeed: 7,
+                description: "You chose the Elephino. Half elephant, half rhino. The creator of this game does not know what it is. We asked him, and he said, 'elephino.'"
+            }
+        };
+
+        const dadJokes = [
+            "This rally is intense. Some might say it is in tents.",
+            "The ball tried to leave, but it bounced back emotionally.",
+            "Randina saw PDA near the pond and returned the serve with judgment.",
+            "The Cougar was mistaken for Cosmo again. The scoreboard is investigating.",
+            "The Bear has no trail etiquette, but that paddle coverage is serious.",
+            "Nobody knows what the Elephino is. The ball is afraid to ask.",
+            "Why did the paddle go to therapy? Too many unresolved bounces."
+        ];
+
+        function chooseMode(mode) {
+            if (gameRunning && !paused && !gameOver) {
+                messageBox.textContent = "You cannot switch modes mid-match. The paddles already signed the treaty.";
+                return;
+            }
+
+            gameMode = mode;
+
+            document.getElementById("onePlayerButton").classList.remove("selected-choice");
+            document.getElementById("twoPlayerButton").classList.remove("selected-choice");
+
+            if (mode === "one") {
+                document.getElementById("onePlayerButton").classList.add("selected-choice");
+                messageBox.textContent = "One Player mode selected. The right paddle will move automatically.";
+            } else {
+                document.getElementById("twoPlayerButton").classList.add("selected-choice");
+                messageBox.textContent = "Two Player mode selected. Left paddle uses W/S. Right paddle uses Arrow Up/Down.";
+            }
+
+            resetMatch();
+            drawGame();
+        }
+
+        function chooseCharacter(player, character) {
+            if (gameRunning && !paused && !gameOver) {
+                messageBox.textContent = "You cannot change characters mid-match. The paddle identity crisis can wait.";
+                return;
+            }
+
+            if (player === "p1") {
+                selectedP1 = character;
+
+                document.getElementById("p1bearButton").classList.remove("selected-choice");
+                document.getElementById("p1cougarButton").classList.remove("selected-choice");
+                document.getElementById("p1duckButton").classList.remove("selected-choice");
+                document.getElementById("p1elephinoButton").classList.remove("selected-choice");
+                document.getElementById("p1" + character + "Button").classList.add("selected-choice");
+
+                messageBox.textContent = characters[character].description;
+            } else {
+                selectedP2 = character;
+
+                document.getElementById("p2bearButton").classList.remove("selected-choice");
+                document.getElementById("p2cougarButton").classList.remove("selected-choice");
+                document.getElementById("p2duckButton").classList.remove("selected-choice");
+                document.getElementById("p2elephinoButton").classList.remove("selected-choice");
+                document.getElementById("p2" + character + "Button").classList.add("selected-choice");
+
+                messageBox.textContent = characters[character].description;
+            }
+
+            resetMatch();
+            drawGame();
+        }
+
+        function resetMatch() {
+            const leftCharacter = characters[selectedP1];
+            const rightCharacter = characters[selectedP2];
+
+            leftPaddle = {
+                x: 35,
+                y: canvas.height / 2 - leftCharacter.paddleHeight / 2,
+                width: 16,
+                height: leftCharacter.paddleHeight,
+                speed: leftCharacter.paddleSpeed,
+                color: leftCharacter.color
+            };
+
+            rightPaddle = {
+                x: canvas.width - 51,
+                y: canvas.height / 2 - rightCharacter.paddleHeight / 2,
+                width: 16,
+                height: rightCharacter.paddleHeight,
+                speed: rightCharacter.paddleSpeed,
+                color: rightCharacter.color
+            };
+
+            leftScore = 0;
+            rightScore = 0;
+            rally = 0;
+            gameRunning = false;
+            gameOver = false;
+            paused = false;
+            keys = {};
+
+            resetBall(Math.random() < 0.5 ? -1 : 1);
+
+            leftNameDisplay.textContent = characters[selectedP1].name;
+            rightNameDisplay.textContent = characters[selectedP2].name;
+            leftScoreDisplay.textContent = leftScore;
+            rightScoreDisplay.textContent = rightScore;
+            rallyDisplay.textContent = rally;
+            bestRallyDisplay.textContent = bestRally;
+            statusDisplay.textContent = "Ready";
+            pauseButton.textContent = "Pause";
+        }
+
+        function resetBall(direction) {
+            ball = {
+                x: canvas.width / 2,
+                y: canvas.height / 2,
+                size: 14,
+                speedX: 6.5 * direction,
+                speedY: Math.random() < 0.5 ? -4 : 4
+            };
+        }
+
+        function startGame() {
+            resetMatch();
+            gameRunning = true;
+            paused = false;
+            statusDisplay.textContent = "Running";
+            messageBox.textContent = "Match started. First to 7 wins. Protect your side with honor and questionable reflexes.";
+            cancelAnimationFrame(animationId);
+            updateGame();
+        }
+
+        function restartGame() {
+            cancelAnimationFrame(animationId);
+            keys = {};
+            resetMatch();
+            drawGame();
+            messageBox.textContent = "Game reset. You can change characters or mode, then press Start.";
+        }
+
+        function togglePause() {
+            if (!gameRunning || gameOver) {
+                return;
+            }
+
+            paused = !paused;
+
+            if (paused) {
+                statusDisplay.textContent = "Paused";
+                pauseButton.textContent = "Resume";
+                messageBox.textContent = "Paused. The ball is hovering dramatically.";
+                cancelAnimationFrame(animationId);
+                drawPauseScreen();
+            } else {
+                statusDisplay.textContent = "Running";
+                pauseButton.textContent = "Pause";
+                messageBox.textContent = "Back to Pong. The paddle kingdom trembles.";
+                updateGame();
+            }
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (
+                event.code === "ArrowUp" ||
+                event.code === "ArrowDown" ||
+                event.code === "ArrowLeft" ||
+                event.code === "ArrowRight" ||
+                event.code === "Space"
+            ) {
+                event.preventDefault();
+            }
+
+            keys[event.code] = true;
+
+            if (event.code === "KeyP") {
+                togglePause();
+            }
+        });
+
+        document.addEventListener("keyup", function(event) {
+            keys[event.code] = false;
+        });
+
+        function updateGame() {
+            if (!gameRunning || paused || gameOver) {
+                return;
+            }
+
+            updatePaddles();
+            updateBall();
+            drawGame();
+
+            if (!gameOver) {
+                animationId = requestAnimationFrame(updateGame);
+            }
+        }
+
+        function updatePaddles() {
+            const leftCharacter = characters[selectedP1];
+            const rightCharacter = characters[selectedP2];
+
+            if (gameMode === "one") {
+                if (keys["KeyW"] || keys["ArrowUp"]) {
+                    leftPaddle.y -= leftCharacter.paddleSpeed;
+                }
+
+                if (keys["KeyS"] || keys["ArrowDown"]) {
+                    leftPaddle.y += leftCharacter.paddleSpeed;
+                }
+
+                moveAutomaticPaddle();
+            } else {
+                if (keys["KeyW"]) {
+                    leftPaddle.y -= leftCharacter.paddleSpeed;
+                }
+
+                if (keys["KeyS"]) {
+                    leftPaddle.y += leftCharacter.paddleSpeed;
+                }
+
+                if (keys["ArrowUp"]) {
+                    rightPaddle.y -= rightCharacter.paddleSpeed;
+                }
+
+                if (keys["ArrowDown"]) {
+                    rightPaddle.y += rightCharacter.paddleSpeed;
+                }
+            }
+
+            keepPaddleOnScreen(leftPaddle);
+            keepPaddleOnScreen(rightPaddle);
+        }
+
+        function moveAutomaticPaddle() {
+            const paddleCenter = rightPaddle.y + rightPaddle.height / 2;
+            const ballCenter = ball.y;
+            const difficulty = 0.78;
+            const moveAmount = rightPaddle.speed * difficulty;
+
+            if (ballCenter < paddleCenter - 12) {
+                rightPaddle.y -= moveAmount;
+            } else if (ballCenter > paddleCenter + 12) {
+                rightPaddle.y += moveAmount;
+            }
+
+            keepPaddleOnScreen(rightPaddle);
+        }
+
+        function keepPaddleOnScreen(paddle) {
+            if (paddle.y < 0) {
+                paddle.y = 0;
+            }
+
+            if (paddle.y + paddle.height > canvas.height) {
+                paddle.y = canvas.height - paddle.height;
+            }
+        }
+
+        function updateBall() {
+            ball.x += ball.speedX;
+            ball.y += ball.speedY;
+
+            if (ball.y <= 0) {
+                ball.y = 0;
+                ball.speedY = Math.abs(ball.speedY);
+            }
+
+            if (ball.y + ball.size >= canvas.height) {
+                ball.y = canvas.height - ball.size;
+                ball.speedY = -Math.abs(ball.speedY);
+            }
+
+            if (isColliding(ball, leftPaddle) && ball.speedX < 0) {
+                bounceFromPaddle(leftPaddle, 1);
+            }
+
+            if (isColliding(ball, rightPaddle) && ball.speedX > 0) {
+                bounceFromPaddle(rightPaddle, -1);
+            }
+
+            if (ball.x + ball.size < 0) {
+                rightScore++;
+                handlePoint("right");
+            }
+
+            if (ball.x > canvas.width) {
+                leftScore++;
+                handlePoint("left");
+            }
+        }
+
+        function isColliding(ballObject, paddle) {
+            return (
+                ballObject.x < paddle.x + paddle.width &&
+                ballObject.x + ballObject.size > paddle.x &&
+                ballObject.y < paddle.y + paddle.height &&
+                ballObject.y + ballObject.size > paddle.y
+            );
+        }
+
+        function bounceFromPaddle(paddle, direction) {
+            const paddleCenter = paddle.y + paddle.height / 2;
+            const ballCenter = ball.y + ball.size / 2;
+            const hitPosition = (ballCenter - paddleCenter) / (paddle.height / 2);
+
+            ball.speedX = Math.abs(ball.speedX) * direction;
+            ball.speedX *= 1.07;
+
+            if (Math.abs(ball.speedX) > 14) {
+                ball.speedX = 14 * direction;
+            }
+
+            ball.speedY = hitPosition * 7;
+
+            if (Math.abs(ball.speedY) < 2.5) {
+                if (ball.speedY < 0) {
+                    ball.speedY = -2.5;
+                } else {
+                    ball.speedY = 2.5;
+                }
+            }
+
+            rally++;
+            rallyDisplay.textContent = rally;
+
+            if (rally > bestRally) {
+                bestRally = rally;
+                localStorage.setItem("pondPongBestRally", bestRally);
+                bestRallyDisplay.textContent = bestRally;
+            }
+
+            if (rally > 0 && rally % 8 === 0) {
+                showDadJoke();
+            }
+        }
+
+        function handlePoint(winner) {
+            leftScoreDisplay.textContent = leftScore;
+            rightScoreDisplay.textContent = rightScore;
+
+            rally = 0;
+            rallyDisplay.textContent = rally;
+
+            if (leftScore >= winningScore || rightScore >= winningScore) {
+                endGame();
+                return;
+            }
+
+            if (winner === "left") {
+                messageBox.textContent = characters[selectedP1].name + " scored. The pond crowd is politely unsettled.";
+                resetBall(1);
+            } else {
+                messageBox.textContent = characters[selectedP2].name + " scored. Troubling development.";
+                resetBall(-1);
+            }
+        }
+
+        function endGame() {
+            gameOver = true;
+            gameRunning = false;
+            paused = false;
+            statusDisplay.textContent = "Game Over";
+            pauseButton.textContent = "Pause";
+            cancelAnimationFrame(animationId);
+
+            let winnerName = "";
+
+            if (leftScore > rightScore) {
+                winnerName = characters[selectedP1].name;
+            } else {
+                winnerName = characters[selectedP2].name;
+            }
+
+            let ending = "";
+
+            if (winnerName.includes("Randina")) {
+                ending = "Randina wins and immediately files a complaint about PDA near the Botany Pond.";
+            } else if (winnerName.includes("Elephino")) {
+                ending = "The Elephino wins. Nobody knows how. We asked the referee, and he said, 'elephino.'";
+            } else if (winnerName.includes("Cougar")) {
+                ending = "The Cougar wins and is immediately mistaken for Cosmo during the trophy ceremony.";
+            } else {
+                ending = "The Bear wins through confidence, paw coverage, and absolutely no trail etiquette.";
+            }
+
+            messageBox.innerHTML =
+                "<div class='game-over'>Winner: " + winnerName + "</div>" +
+                "<div class='ending'>" + ending + "</div>" +
+                "<br>Final dad joke: This match was intense. Some might say it was in tents.";
+
+            drawGame();
+        }
+
+        function drawGame() {
+            drawBackground();
+            drawCenterLine();
+            drawPaddle(leftPaddle, selectedP1);
+            drawPaddle(rightPaddle, selectedP2);
+            drawBall();
+            drawScores();
+        }
+
+        function drawBackground() {
+            ctx.fillStyle = "black";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+            for (let i = 0; i < 70; i++) {
+                const x = (i * 97) % canvas.width;
+                const y = (i * 53) % canvas.height;
+                ctx.fillRect(x, y, 2, 2);
+            }
+
+            ctx.fillStyle = "rgba(85, 107, 47, 0.25)";
+            ctx.fillRect(0, canvas.height - 60, canvas.width, 60);
+
+            ctx.fillStyle = "goldenrod";
+            ctx.font = "16px Courier New";
+            ctx.fillText("POND PONG", 20, 30);
+        }
+
+        function drawCenterLine() {
+            ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+
+            for (let y = 0; y < canvas.height; y += 28) {
+                ctx.fillRect(canvas.width / 2 - 3, y, 6, 16);
+            }
+        }
+
+        function drawPaddle(paddle, character) {
+            ctx.fillStyle = paddle.color;
+            ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
+
+            ctx.strokeStyle = "white";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(paddle.x, paddle.y, paddle.width, paddle.height);
+
+            ctx.fillStyle = "white";
+            ctx.font = "13px Courier New";
+            ctx.fillText(characters[character].name, paddle.x - 10, paddle.y - 10);
+
+            drawMiniCharacter(character, paddle.x + paddle.width / 2, paddle.y + paddle.height / 2);
+        }
+
+        function drawMiniCharacter(character, x, y) {
+            if (character === "bear") {
+                ctx.fillStyle = "saddlebrown";
+                ctx.fillRect(x - 10, y - 10, 20, 20);
+                ctx.fillRect(x - 13, y - 15, 8, 8);
+                ctx.fillRect(x + 5, y - 15, 8, 8);
+            }
+
+            if (character === "cougar") {
+                ctx.fillStyle = "peru";
+                ctx.fillRect(x - 11, y - 8, 22, 18);
+
+                ctx.beginPath();
+                ctx.moveTo(x - 8, y - 8);
+                ctx.lineTo(x - 4, y - 16);
+                ctx.lineTo(x, y - 8);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(x + 3, y - 8);
+                ctx.lineTo(x + 7, y - 16);
+                ctx.lineTo(x + 11, y - 8);
+                ctx.fill();
+            }
+
+            if (character === "duck") {
+                ctx.fillStyle = "gold";
+                ctx.fillRect(x - 10, y - 8, 20, 18);
+
+                ctx.fillStyle = "orange";
+                ctx.fillRect(x + 8, y - 3, 10, 5);
+            }
+
+            if (character === "elephino") {
+                ctx.fillStyle = "gray";
+                ctx.fillRect(x - 11, y - 8, 22, 18);
+
+                ctx.fillStyle = "white";
+                ctx.beginPath();
+                ctx.moveTo(x + 10, y - 3);
+                ctx.lineTo(x + 22, y + 2);
+                ctx.lineTo(x + 10, y + 7);
+                ctx.fill();
+            }
+
+            ctx.fillStyle = "black";
+            ctx.fillRect(x - 5, y - 2, 3, 3);
+            ctx.fillRect(x + 4, y - 2, 3, 3);
+        }
+
+        function drawBall() {
+            ctx.fillStyle = "white";
+            ctx.fillRect(ball.x, ball.y, ball.size, ball.size);
+
+            ctx.strokeStyle = "goldenrod";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(ball.x, ball.y, ball.size, ball.size);
+        }
+
+        function drawScores() {
+            ctx.fillStyle = "rgba(255, 255, 255, 0.18)";
+            ctx.font = "72px Courier New";
+            ctx.fillText(leftScore, canvas.width / 2 - 110, 90);
+            ctx.fillText(rightScore, canvas.width / 2 + 70, 90);
+        }
+
+        function drawPauseScreen() {
+            drawGame();
+
+            ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "goldenrod";
+            ctx.font = "42px Courier New";
+            ctx.fillText("PAUSED", 330, 210);
+
+            ctx.fillStyle = "white";
+            ctx.font = "20px Courier New";
+            ctx.fillText("Press P or Resume to continue.", 270, 250);
+        }
+
+        function showDadJoke() {
+            const randomIndex = Math.floor(Math.random() * dadJokes.length);
+            messageBox.textContent = dadJokes[randomIndex];
+        }
+
+        resetMatch();
+        drawGame();
+    </script>
+
+</body>
+</html>

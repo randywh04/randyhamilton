@@ -1,0 +1,118 @@
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    line-height: 1.6;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(midnightblue, darkslategray, black);
+    color: white;
+}
+
+nav {
+    padding: 14px 18px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: white;
+    width: fit-content;
+    margin: 30px auto 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px black;
+}
+
+nav a {
+    color: black;
+    text-decoration: none;
+    margin: 0 4px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    background-color: black;
+    color: white;
+}
+
+h1 {
+    font-size: 64px;
+    margin: 45px 0 8px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: white;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 8px black;
+}
+
+h2 {
+    font-size: 23px;
+    margin: 0 auto 35px auto;
+    max-width: 800px;
+    font-weight: normal;
+    font-family: Arial, Helvetica, sans-serif;
+    color: gainsboro;
+}
+
+.profile-img {
+    width: 330px;
+    height: 430px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 30px;
+    display: block;
+    margin: 35px auto;
+    border: 6px solid white;
+    box-shadow: 0 14px 35px black;
+}
+
+p {
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 0 25px;
+    font-size: 20px;
+    line-height: 1.8;
+    color: whitesmoke;
+    
+}
+
+.home-paragraph {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 0 25px;
+    text-align: center;
+}
+
+br {
+    display: none;
+}
+
+.footer {
+    padding: 35px 20px;
+    background-color: white;
+    width: fit-content;
+    margin: 65px auto 35px auto;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px black;
+}
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 12px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 32px;
+    background-color: black;
+    color: white;
+    box-shadow: 0 6px 15px gray;
+}
+
+.social-icons a:hover {
+    background-color: goldenrod;
+    color: black;
+}
